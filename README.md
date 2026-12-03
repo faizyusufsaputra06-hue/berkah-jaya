@@ -9,13 +9,13 @@ Pengembangan project Company Profile menjadi website dengan halaman administrato
 - **Pembelian User**: Keranjang belanja (Session), Checkout (pengurangan stok otomatis), halaman bukti pesanan + konfirmasi WhatsApp, serta pengelolaan status pesanan di admin (`/admin/pesanan`).
 - **Upload gambar** (Produk, Artikel, Galeri) — validasi `image|mimes:jpg,jpeg,png,webp|max:2MB`.
 - **Report PDF** data produk (DomPDF) dengan filter kategori.
-- **Dashboard admin**: ringkasan jumlah data + menu pengelolaan (termasuk pengaturan **Akun Admin** di `/admin/akun` untuk ubah nama, email, dan password).
+- **Dashboard admin**: ringkasan jumlah data + menu pengelolaan.
 - **Validasi form Laravel** di semua form (login, CRUD, kontak), pesan Bahasa Indonesia.
 
 ## Akun admin
 | Email | Password |
 |---|---|
-| `admin@berkahjaya.test` | `admin12345` |
+| `berkahjaya@admin.test` | `berkahjaya` |
 
 Login di `/login`. Ganti password setelah dipakai di hosting publik.
 

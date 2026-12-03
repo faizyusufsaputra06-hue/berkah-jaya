@@ -73,7 +73,7 @@
                     name="email"
                     value="{{ old('email') }}"
                     class="form-control @error('email') is-invalid @enderror"
-                    placeholder="admin@berkahjaya.test"
+                    placeholder="berkahjaya@admin.test"
                     required
                     autofocus
                 >

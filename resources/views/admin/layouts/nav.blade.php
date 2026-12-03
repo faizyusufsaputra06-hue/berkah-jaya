@@ -39,9 +39,4 @@
             Laporan Produk (PDF)
         </a>
     </li>
-    <li class="nav-item">
-        <a class="nav-link {{ request()->routeIs('admin.akun.*') ? 'active' : '' }}" href="{{ route('admin.akun.edit') }}">
-            Akun Admin
-        </a>
-    </li>
 </ul>

@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Admin\AccountController as AdminAccountController;
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Admin\CompanyProfileController as AdminCompanyProfileController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -71,8 +70,4 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
 
     Route::get('/laporan/produk', [ReportController::class, 'produk'])->name('laporan.produk');
     Route::get('/laporan/produk/pdf', [ReportController::class, 'produkPdf'])->name('laporan.produk.pdf');
-
-    Route::get('/akun', [AdminAccountController::class, 'edit'])->name('akun.edit');
-    Route::put('/akun/profil', [AdminAccountController::class, 'updateProfile'])->name('akun.profile');
-    Route::put('/akun/password', [AdminAccountController::class, 'updatePassword'])->name('akun.password');
 });

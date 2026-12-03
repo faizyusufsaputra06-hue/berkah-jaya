@@ -114,10 +114,10 @@
                 </div>
 
                 <div class="d-flex align-items-center gap-3">
-                    <a href="{{ route('admin.akun.edit') }}" class="text-end d-none d-sm-block text-decoration-none" title="Pengaturan Akun Admin">
+                    <div class="text-end d-none d-sm-block">
                         <div class="fw-semibold small text-dark">{{ $admin->name ?? 'Administrator' }}</div>
-                        <div class="text-muted" style="font-size: 0.75rem;">Kelola Akun</div>
-                    </a>
+                        <div class="text-muted" style="font-size: 0.75rem;">Administrator</div>
+                    </div>
                     <form action="{{ route('logout') }}" method="POST" class="d-lg-none">
                         @csrf
                         <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>

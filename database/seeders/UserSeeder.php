@@ -10,16 +10,16 @@ class UserSeeder extends Seeder
 {
     /**
      * Akun admin awal.
-     *   Email    : admin@berkahjaya.test
-     *   Password : admin12345   (disimpan dalam bentuk HASH/bcrypt)
+     *   Email    : berkahjaya@admin.test
+     *   Password : berkahjaya   (disimpan dalam bentuk HASH/bcrypt)
      */
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@berkahjaya.test'],
+            ['email' => 'berkahjaya@admin.test'],
             [
                 'name'     => 'Admin Berkah Jaya',
-                'password' => Hash::make('admin12345'),
+                'password' => Hash::make('berkahjaya'),
             ]
         );
     }
