@@ -18,7 +18,7 @@ class ProductController extends Controller
             'stok'        => ['required', 'integer', 'min:0', 'max:1000000'],
             'satuan'      => ['required', 'string', 'max:50'],
             'deskripsi'   => ['required', 'string', 'max:2000'],
-            'gambar'      => [$imageRequired ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'gambar'      => ImageUploader::rules($imageRequired),
         ];
     }
 

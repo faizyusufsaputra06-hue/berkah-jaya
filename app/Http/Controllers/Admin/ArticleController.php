@@ -16,7 +16,7 @@ class ArticleController extends Controller
             'ringkasan' => ['nullable', 'string', 'max:300'],
             'isi'       => ['required', 'string', 'min:20'],
             'status'    => ['required', 'in:published,draft'],
-            'gambar'    => [$imageRequired ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'gambar'    => ImageUploader::rules($imageRequired),
         ];
     }
 

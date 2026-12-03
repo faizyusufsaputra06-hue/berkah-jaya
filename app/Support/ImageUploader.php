@@ -12,6 +12,23 @@ use Illuminate\Support\Str;
  */
 class ImageUploader
 {
+    public const MAX_KB = 5120;
+
+    /**
+     * Aturan validasi standar untuk unggahan gambar (maksimal 5 MB).
+     *
+     * @return array<int, string>
+     */
+    public static function rules(bool $required = false): array
+    {
+        return [
+            $required ? 'required' : 'nullable',
+            'image',
+            'mimes:jpg,jpeg,png,webp',
+            'max:' . self::MAX_KB,
+        ];
+    }
+
     public static function store(UploadedFile $file, string $folder, string $subfolder = ''): string
     {
         $dir = public_path('images/' . trim($folder . '/' . $subfolder, '/'));

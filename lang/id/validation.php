@@ -24,7 +24,7 @@ return [
     ],
     'max' => [
         'numeric' => ':attribute maksimal bernilai :max.',
-        'file'    => 'Ukuran :attribute maksimal :max kilobita (2 MB = 2048).',
+        'file'    => 'Ukuran :attribute maksimal :max kilobita.',
         'string'  => ':attribute maksimal terdiri dari :max karakter.',
         'array'   => ':attribute maksimal memiliki :max item.',
     ],

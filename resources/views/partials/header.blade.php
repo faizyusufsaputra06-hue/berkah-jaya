@@ -92,15 +92,6 @@
                         @endif
                     </a>
                 </li>
-
-                <li class="nav-item ms-lg-2">
-                    <a
-                        class="btn btn-warning btn-sm fw-semibold px-3"
-                        href="{{ session()->has('admin_id') ? route('admin.dashboard') : route('login') }}"
-                    >
-                        {{ session()->has('admin_id') ? 'Dashboard Admin' : 'Admin' }}
-                    </a>
-                </li>
             </ul>
         </div>
     </div>

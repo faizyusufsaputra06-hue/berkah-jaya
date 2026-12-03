@@ -81,7 +81,7 @@
                             accept=".jpg,.jpeg,.png,.webp,image/*"
                             class="form-control @error('gambar') is-invalid @enderror"
                         >
-                        <div class="form-text">Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.</div>
+                        <div class="form-text">Format JPG, JPEG, PNG, atau WEBP. Maksimal 5 MB.</div>
                         @error('gambar')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror

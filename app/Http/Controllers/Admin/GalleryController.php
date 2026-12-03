@@ -14,7 +14,7 @@ class GalleryController extends Controller
         return [
             'judul'     => ['required', 'string', 'max:150'],
             'deskripsi' => ['nullable', 'string', 'max:500'],
-            'gambar'    => [$imageRequired ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'gambar'    => ImageUploader::rules($imageRequired),
         ];
     }
 
