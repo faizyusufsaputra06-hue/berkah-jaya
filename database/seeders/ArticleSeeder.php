@@ -9,6 +9,10 @@ class ArticleSeeder extends Seeder
 {
     public function run(): void
     {
+        if (Article::query()->exists()) {
+            return;
+        }
+
         $items = [
             [
                 'judul'     => 'Selamat Datang di Website Toko Sembako Berkah Jaya',

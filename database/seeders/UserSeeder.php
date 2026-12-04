@@ -15,6 +15,10 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
+        if (User::query()->exists()) {
+            return;
+        }
+
         User::updateOrCreate(
             ['email' => 'berkahjaya@admin.test'],
             [
