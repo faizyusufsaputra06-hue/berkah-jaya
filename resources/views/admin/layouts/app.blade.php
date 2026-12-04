@@ -51,7 +51,7 @@
 <body class="admin-body">
     <div class="d-flex">
         {{-- Sidebar Desktop --}}
-        <aside class="admin-sidebar d-none d-lg-flex flex-column p-3">
+        <aside class="admin-sidebar d-none d-lg-flex flex-column p-3 d-print-none">
             <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-2 text-white text-decoration-none pb-3 mb-3 border-bottom border-white border-opacity-25">
                 <img src="{{ asset('images/logo_berkah-jaya.png') }}" alt="Logo" class="admin-brand-logo">
                 <div>
@@ -99,7 +99,7 @@
 
         {{-- Konten Utama --}}
         <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
-            <header class="admin-topbar px-3 px-md-4 py-3 d-flex align-items-center justify-content-between">
+            <header class="admin-topbar px-3 px-md-4 py-3 d-flex align-items-center justify-content-between d-print-none">
                 <div class="d-flex align-items-center gap-2">
                     <button
                         class="btn btn-outline-success btn-sm d-lg-none"

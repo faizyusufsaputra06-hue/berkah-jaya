@@ -4,7 +4,14 @@
 @section('page-title', 'Laporan Data Produk')
 
 @section('content')
-    <div class="card border-0 shadow-sm mb-4">
+    <div class="d-none d-print-block mb-3 border-bottom pb-2">
+        <h4 class="fw-bold mb-0">LAPORAN DATA PRODUK &mdash; Berkah Jaya</h4>
+        <div class="small text-muted">
+            Kategori: {{ $kategori !== '' ? $kategori : 'Semua Kategori' }} &bull; Dicetak: {{ now()->translatedFormat('d F Y, H:i') }}
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4 d-print-none">
         <div class="card-body d-flex flex-wrap gap-3 justify-content-between align-items-end">
             <form action="{{ route('admin.laporan.produk') }}" method="GET" class="d-flex flex-wrap gap-2 align-items-end">
                 <div>
@@ -24,14 +31,19 @@
                 @endif
             </form>
 
-            <a
-                href="{{ route('admin.laporan.produk.pdf', $kategori !== '' ? ['kategori' => $kategori] : []) }}"
-                target="_blank"
-                rel="noopener"
-                class="btn btn-danger btn-sm fw-semibold"
-            >
-                Export PDF (DomPDF)
-            </a>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" onclick="window.print()" class="btn btn-outline-primary btn-sm fw-semibold">
+                    Cetak / Simpan PDF
+                </button>
+                <a
+                    href="{{ route('admin.laporan.produk.pdf', $kategori !== '' ? ['kategori' => $kategori] : []) }}"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn btn-danger btn-sm fw-semibold"
+                >
+                    Export PDF (DomPDF)
+                </a>
+            </div>
         </div>
     </div>
 

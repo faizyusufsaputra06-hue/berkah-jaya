@@ -17,6 +17,7 @@ class ReportController extends Controller
         $kategori = trim((string) $request->query('kategori'));
 
         $products = Product::query()
+            ->select(['id', 'nama_produk', 'kategori', 'harga', 'stok', 'satuan'])
             ->when($kategori !== '', fn ($q) => $q->where('kategori', $kategori))
             ->orderBy('kategori')
             ->orderBy('nama_produk')
@@ -51,10 +52,12 @@ class ReportController extends Controller
         ])->render();
 
         $options = new \Dompdf\Options();
-        $options->set('defaultFont', 'DejaVu Sans');
+        // Gunakan PDF core font (Helvetica) tanpa font subsetting agar hemat memori di hosting WASM.
+        $options->set('defaultFont', 'Helvetica');
+        $options->set('isFontSubsettingEnabled', false);
         $options->set('isRemoteEnabled', false);
         $options->set('chroot', base_path());
-        $options->set('tempDir', storage_path('app'));
+        $options->set('tempDir', sys_get_temp_dir() ?: storage_path('app'));
 
         $dompdf = new \Dompdf\Dompdf($options);
         $dompdf->loadHtml($html, 'UTF-8');
@@ -70,9 +73,16 @@ class ReportController extends Controller
         ]);
     }
 
-    /** Logo hanya dipakai bila ekstensi GD aktif (diperlukan DomPDF untuk PNG). */
+    /**
+     * Logo hanya dipakai di PHP 64-bit dengan GD aktif; pada runtime 32-bit (seperti Wasmer phpix)
+     * decoding PNG per-piksel di DomPDF mudah memicu kehabisan memori.
+     */
     private function logoPath(): ?string
     {
+        if (PHP_INT_SIZE <= 4) {
+            return null;
+        }
+
         $path = public_path('images/logo_berkah-jaya.png');
 
         return (extension_loaded('gd') && is_file($path)) ? $path : null;

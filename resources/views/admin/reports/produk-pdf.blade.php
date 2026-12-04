@@ -5,7 +5,7 @@
     <title>Laporan Data Produk - {{ $profil->nama_usaha }}</title>
     <style>
         body {
-            font-family: "DejaVu Sans", sans-serif;
+            font-family: Helvetica, Arial, sans-serif;
             font-size: 11px;
             color: #222222;
             margin: 20px;
